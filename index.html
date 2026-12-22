@@ -65,7 +65,7 @@ footer{text-align:center;padding:35px;color:#888;font-size:12px}
 </select>
 <textarea id="comment" placeholder="Комментарий к заявке"></textarea>
 <button type="submit">Подготовить заявку</button>
-<p class="note">Демонстрационная версия. Заявки пока не отправляются.</p>
+
 </form>
 </section>
 </main>
@@ -106,10 +106,48 @@ const dateInput=document.getElementById("date");
 const now=new Date();
 const localDate=new Date(now.getTime()-now.getTimezoneOffset()*60000);
 dateInput.min=localDate.toISOString().slice(0,10);
-document.getElementById("bookingForm").onsubmit=function(e){
-e.preventDefault();
-alert("Демонстрационная версия: заявка пока не отправлена.");
+
+document.getElementById("bookingForm").onsubmit = async function(e) {
+  e.preventDefault();
+
+  const form = this;
+  const button = form.querySelector('button[type="submit"]');
+
+  const data = {
+    client: document.getElementById("client").value,
+    phone: document.getElementById("phone").value,
+    service: document.getElementById("service").value,
+    date: document.getElementById("date").value,
+    time: document.getElementById("time").value,
+    comment: document.getElementById("comment").value
+  };
+
+  button.disabled = true;
+  button.textContent = "Отправляем...";
+
+  try {
+    const response = await fetch("/.netlify/functions/booking", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    });
+
+    if (!response.ok) {
+      throw new Error("Ошибка отправки");
+    }
+
+    alert("Заявка отправлена! Мы скоро с вами свяжемся.");
+    form.reset();
+  } catch (error) {
+    alert("Не удалось отправить заявку. Попробуйте позже.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Отправить заявку";
+  }
 };
+
 </script>
 </body>
 </html>
