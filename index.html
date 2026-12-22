@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KR DETAILING</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fafafa;color:#111;font-family:Arial,sans-serif}
+header{background:#fff;padding:28px 20px;text-align:center;border-bottom:1px solid #eee}
+.logo{font-size:52px;font-weight:900;letter-spacing:-5px}
+.brand{font-size:12px;letter-spacing:5px}
+main{max-width:650px;margin:auto;padding:24px 18px}
+.hero{text-align:center;padding:45px 10px}
+h1{font-size:34px;letter-spacing:-1px}
+h2{font-size:25px;margin-top:35px}
+p{color:#666;line-height:1.6}
+.card{background:white;border:1px solid #e8e8e8;border-radius:16px;padding:22px;margin:14px 0}
+.card h3{margin:0 0 10px}
+.price{font-size:14px;color:#777;margin-bottom:15px}
+button{background:#111;color:white;border:0;border-radius:10px;padding:16px;font-size:15px;font-weight:bold;width:100%;cursor:pointer}
+input,select,textarea{width:100%;padding:15px;margin:9px 0;border:1px solid #ddd;border-radius:10px;background:white;font-size:16px}
+textarea{min-height:100px}
+.note{font-size:12px;color:#777}
+footer{text-align:center;padding:35px;color:#888;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">KR</div>
+<div class="brand">DETAILING</div>
+</header>
+<main>
+<section class="hero">
+<h1>Искусство ухода за автомобилем</h1>
+<p>Профессиональный детейлинг. Внимание к каждой детали.</p>
+<button onclick="document.getElementById('booking').scrollIntoView()">Записаться</button>
+</section>
+
+<h2>Наши услуги</h2>
+<div id="services"></div>
+
+<section id="booking">
+<h2>Запись на детейлинг</h2>
+<p>Выберите услугу и оставьте контактные данные.</p>
+<form id="bookingForm">
+<input id="client" placeholder="Ваше имя" required>
+<input id="phone" type="tel" placeholder="Номер телефона" required>
+<select id="service" required>
+<option value="">Выберите услугу</option>
+</select>
+<input id="date" type="date" required>
+<select id="time" required>
+<option value="">Удобное время</option>
+<option>10:00</option>
+<option>11:00</option>
+<option>12:00</option>
+<option>13:00</option>
+<option>14:00</option>
+<option>15:00</option>
+<option>16:00</option>
+<option>17:00</option>
+</select>
+<textarea id="comment" placeholder="Комментарий к заявке"></textarea>
+<button type="submit">Подготовить заявку</button>
+<p class="note">Демонстрационная версия. Заявки пока не отправляются.</p>
+</form>
+</section>
+</main>
+<footer>KR DETAILING © 2026</footer>
+<script>
+const services=[
+"Детейлинг-мойка",
+"Химчистка салона",
+"Полировка кузова",
+"Керамическое покрытие",
+"Детейлинг интерьера",
+"Комплексный детейлинг"
+];
+const container=document.getElementById("services");
+const select=document.getElementById("service");
+services.forEach(name=>{
+const card=document.createElement("div");
+card.className="card";
+const title=document.createElement("h3");
+title.textContent=name;
+const price=document.createElement("div");
+price.className="price";
+price.textContent="Стоимость уточняется";
+const btn=document.createElement("button");
+btn.textContent="Выбрать услугу";
+btn.onclick=()=>{
+select.value=name;
+document.getElementById("booking").scrollIntoView();
+};
+card.append(title,price,btn);
+container.appendChild(card);
+const option=document.createElement("option");
+option.value=name;
+option.textContent=name;
+select.appendChild(option);
+});
+const dateInput=document.getElementById("date");
+const now=new Date();
+const localDate=new Date(now.getTime()-now.getTimezoneOffset()*60000);
+dateInput.min=localDate.toISOString().slice(0,10);
+document.getElementById("bookingForm").onsubmit=function(e){
+e.preventDefault();
+alert("Демонстрационная версия: заявка пока не отправлена.");
+};
+</script>
+</body>
+</html>
