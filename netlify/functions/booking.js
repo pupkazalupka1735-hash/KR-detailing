@@ -62,8 +62,7 @@ exports.handler = async (event) => {
       }
     );
 
-    if (!response.ok) {
-      throw new Error("Telegram delivery failed");
+    if (!response.ok) throw new Error("Telegram delivery failed: " + response.status + " " + await response.text());
     }
 
     return {
